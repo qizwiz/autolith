@@ -1,0 +1,16 @@
+#+TITLE: Repeated shapes in the source
+
+A read-only census. It changes nothing in =src/=.
+
+=shapes.el= reads every form under a directory with a small tolerant reader and gives each form a
+/shape/: every operator (the first element of each list) is kept and every other atom is blanked. Two
+forms with one shape differ only in their atoms, which is what a macro with value holes would capture.
+It reports whole top-level forms that share a shape, and sub-forms of 14 or more nodes seen three or
+more times, ordered by count times size.
+
+#+BEGIN_SRC sh
+emacs --batch -Q -l tools/shapes/shapes.el -f al-main src
+#+END_SRC
+
+What it cannot see: two forms that do the same thing with different operators, and anything a macro
+already hides. A repeated shape is a place to look, not a recommendation to abstract.
